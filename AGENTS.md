@@ -49,32 +49,54 @@ understand it before they submit it.
 
 ## Pull requests
 
-Write the PR description in this shape. Use bold labels, not `#` headings, and
-keep every item to one short line:
+Write the description as a short paragraph, the way you would explain the change
+to someone who uses the app but has never seen the code. Most PRs need two to
+five sentences. Don't use headings, bold labels or bullet lists.
 
-```markdown
-**Problem**
-- What was wrong, or a link to the issue
+Cover these in order:
 
-**Changes**
-- One line for each change
+1. The problem. Say what the user noticed and why it happened, or link the issue.
+2. The fix. Say what the app does now and how that solves the problem.
+3. The testing. Say what was tested, and on what computer.
 
-**Tested**
-- What you actually ran, and on which system
-```
+Keep it easy to read:
 
-- Under Tested, only list what you really ran. Write "Not tested" if you
-  didn't test it.
-- If the change could affect any of these, say which ones you checked and
-  which ones still need checking:
-  - Logging out and back in
-  - The native package and the flatpak
-  - Sleep and wake
-  - Plugging and unplugging an external monitor
-- Say what changed, not how it works. The commits and code comments hold the
-  details.
-- The same writing rules as above apply: no em dashes, and no sentences joined
-  with a colon or semicolon.
+- Describe the main change, not every change. If a PR adds a fade, talk about
+  the fade. Don't list each setting, edge case, comment or README edit that came
+  with it. The diff and commits already show those.
+- Add a sentence when it helps the reader understand. Cut it when it only adds
+  detail. Short is good, but clear matters more.
+- Use everyday words. Leave out function names, file names and jargon unless the
+  PR makes no sense without them.
+- If the change does something a user might not expect, mention it.
+- The writing rules at the top of this file apply here too.
+
+Be honest about testing:
+
+- Ask the person what they tested and what hardware they used. Never guess it or
+  copy it from the example below or from an older PR.
+- Passing `cargo test` is not the same as trying the change on a real screen.
+  Don't make it sound like it is.
+- If nobody has tried it, write "Not tested on hardware yet."
+- If the change could affect logging out and back in, sleep and wake, external
+  monitors, or the native package and the flatpak, say which of those still need
+  checking. One sentence is enough.
+
+Good:
+
+> The sunset time we calculate can be off by around 30 minutes, so the tint
+> could switch on while it was still light outside. To fix that, the tint now
+> fades in slowly after sunset and fades out before sunrise, so being a little
+> early is hard to notice. I tested it on my Razer Blade 15 with an RTX 3070 Ti
+> and an Intel i7-12700K.
+
+Bad, because it lists small details and never explains the point:
+
+> **Changes**
+> - Sunset to Sunrise fades the tint over an hour
+> - Brightness fades along with the tint
+> - Custom Schedule still switches at the times picked
+> - README and the solar.rs comment now mention wide time zones
 
 ## Attribution
 

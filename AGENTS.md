@@ -49,9 +49,9 @@ understand it before they submit it.
 
 ## Pull requests
 
-Write the description as a short paragraph, the way you would explain the change
+Write the description in short paragraphs, the way you would explain the change
 to someone who uses the app but has never seen the code. Most PRs need two to
-five sentences. Don't use headings, bold labels or bullet lists.
+five sentences in total. Don't use headings, bold labels or bullet lists.
 
 Cover these in order:
 
@@ -61,6 +61,10 @@ Cover these in order:
 
 Keep it easy to read:
 
+- Put a blank line between paragraphs. The problem and the fix can share one,
+  but testing always gets its own.
+- Keep each paragraph to two or three sentences. If it looks like a wall of
+  text, split it.
 - Describe the main change, not every change. If a PR adds a fade, talk about
   the fade. Don't list each setting, edge case, comment or README edit that came
   with it. The diff and commits already show those.
@@ -87,8 +91,9 @@ Good:
 > The sunset time we calculate can be off by around 30 minutes, so the tint
 > could switch on while it was still light outside. To fix that, the tint now
 > fades in slowly after sunset and fades out before sunrise, so being a little
-> early is hard to notice. I tested it on my Razer Blade 15 with an RTX 3070 Ti
-> and an Intel i7-12700K.
+> early is hard to notice.
+>
+> I tested it on my Razer Blade 15 with an RTX 3070 Ti and an Intel i7-12700K.
 
 Bad, because it lists small details and never explains the point:
 
